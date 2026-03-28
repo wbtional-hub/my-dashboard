@@ -1,0 +1,408 @@
+:root{
+  --line:#e5e7eb;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --text:#111827;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 外层：flex + 100dvh，避免 iOS 地址栏抖动 */
+.my-position-wrapper{
+  display:flex;
+  height:100dvh;
+  position:relative;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* 顶部栏（手机端可见） */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  height:48px; display:flex; align-items:center; gap:12px; padding:0 12px;
+  padding-top:max(0px, var(--safe-top));
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+.menu-btn{
+  width:36px; height:36px;
+  border:none; border-radius:10px;
+  background:#f3f4f6;
+  font-size:18px; cursor:pointer;
+}
+.topbar-title{ font-size:16px; font-weight:700; }
+
+/* 侧边栏 */
+.sidebar{
+  flex:0 0 260px;
+  width:260px;
+  border-right:1px solid var(--line);
+  background:#fff;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  transition:transform .25s ease, width .2s ease, flex-basis .2s ease;
+  padding-bottom:max(8px, var(--safe-bottom));
+}
+.sidebar-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 12px;
+  font-size:14px;
+  color:#4b5563;
+  position:sticky; top:0; background:#fff; z-index:2;
+  border-bottom:1px solid #f0f0f0;
+}
+.close-btn{ border:none; background:transparent; font-size:18px; cursor:pointer; padding:4px; }
+
+.filter-box, .search-box, .position-box{ padding:8px 12px; }
+.filter-box select, .search-box input{
+  width:100%;
+  padding:10px 12px;
+  box-sizing:border-box;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  font-size:16px;
+  background:#fff;
+}
+.position-box label{ display:flex; align-items:center; gap:8px; font-size:14px; color:#374151; }
+
+.stock-list{ margin:6px 0 12px; padding:0; list-style:none; }
+.stock-list li{
+  padding:10px 12px;
+  cursor:pointer;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  border-radius:10px;
+  margin:4px 8px;
+}
+.stock-list li.active{
+  background:#eef2ff;
+  font-weight:700;
+}
+.stock-list li.empty{
+  color:#9ca3af;
+  text-align:center;
+  padding:16px 12px;
+}
+
+/* 桌面折叠按钮（手机隐藏） */
+.collapse-btn{
+  position:absolute; top:50%; left:0;
+  transform:translate(-50%,-50%);
+  width:32px; height:32px;
+  border:none; border-radius:50%;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  z-index:5;
+}
+.arrow{
+  width:0; height:0;
+  border-top:8px solid transparent;
+  border-bottom:8px solid transparent;
+  border-right:10px solid #6b7280;
+  transition:transform .2s ease;
+}
+.arrow.collapsed{ transform:rotate(0deg); }
+.arrow:not(.collapsed){ transform:rotate(180deg); }
+
+/* 遮罩 */
+.backdrop{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,.35);
+  z-index:40;
+  backdrop-filter: blur(1px);
+}
+
+/* 右侧内容 */
+.content{
+  flex:1 1 auto;
+  overflow:auto;
+  padding:16px 16px max(16px, var(--safe-bottom));
+  box-sizing:border-box;
+  background:var(--bg);
+}
+.content > h2{
+  margin:0 0 10px;
+  font-size:18px;
+  font-weight:800;
+}
+
+.timestamps{
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:13px;
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+/* 卡片化块 */
+.detail-editor,
+.detail-card,
+.lots-panel{
+  background:var(--card);
+  border:1px solid #eef2f7;
+  border-radius:14px;
+  box-shadow:0 8px 22px rgba(17,24,39,.06);
+}
+
+/* 表单 */
+form{
+  background:var(--card);
+  border:1px solid #eef2f7;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 8px 22px rgba(17,24,39,.06);
+}
+.form-row{
+  display:grid;
+  grid-template-columns:110px 1fr;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.form-row label{ color:#374151; font-size:14px; }
+.form-row input{
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  font-size:16px;
+  background:#fff;
+}
+.hint-row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:-2px;
+  margin-bottom:10px;
+}
+.actions-row{
+  display:flex;
+  gap:10px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+button{
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid #d1d5db;
+  background:#fff;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+.btn-secondary{ background:#f3f4f6; }
+.btn-plain{ background:transparent; }
+.btn-danger{ background:#ffebe9; border:1px solid #ff8182; color:#a40e26; }
+
+/* 编辑卡片 */
+.detail-editor{ margin-top:12px; padding:12px; }
+.detail-editor h4{ margin:0 0 10px; font-size:15px; }
+
+/* 图表 */
+.quant-chart{
+  height:460px;
+  width:100%;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #eef2f7;
+}
+.buy-chart{
+  min-height:220px;
+  width:100%;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #eef2f7;
+}
+
+/* 交易记录 */
+.detail-list{ margin-top:14px; }
+.detail-list h3{ margin:12px 0 8px; font-size:15px; font-weight:800; }
+.detail-card{ padding:10px; margin-bottom:12px; }
+.detail-meta{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:#374151;
+}
+.detail-meta .grow{ flex:1; }
+
+/* ===== lots ===== */
+.lots-panel{ margin: 12px 0 14px; padding:12px; }
+.lots-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.lots-head h3{ margin:0; font-size:15px; font-weight:800; }
+.lots-stat{ color:var(--muted); font-size:12px; }
+
+.lots-table{ width:100%; }
+.lots-table .row{
+  display:grid;
+  grid-template-columns: 180px 120px 140px 120px minmax(320px, 1.4fr) 1fr;
+  gap:10px;
+  align-items:stretch;
+  padding:10px 6px;
+  border-bottom:1px dashed #eef2f7;
+}
+.lots-table .row.head{
+  font-weight:800;
+  color:#4b5563;
+  border-bottom:1px solid #eef2f7;
+  align-items:center;
+}
+.c-time,.c-price,.c-qty{ white-space:nowrap; }
+
+.c-advice{
+  --advice-color:#0f766e;
+  --advice-bg:#e6fffb;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid color-mix(in srgb, var(--advice-color) 18%, #ffffff);
+  background:linear-gradient(180deg, var(--advice-bg) 0%, #ffffff 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+}
+.advice-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.advice-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  background:color-mix(in srgb, var(--advice-color) 14%, #ffffff);
+  color:var(--advice-color);
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.advice-profit{
+  color:var(--advice-color);
+  font-size:15px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.advice-message{
+  color:#243242;
+  line-height:1.55;
+  font-size:13px;
+}
+.advice-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.advice-meta span{
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:0 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(15,23,42,.06);
+  color:#516072;
+  font-size:12px;
+}
+
+.sell-inline{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.sell-inline .sell-qty, .sell-inline .sell-price{
+  width:110px;
+  padding:8px 10px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  font-size:14px;
+}
+.btn-mini{
+  padding:8px 12px;
+  border:1px solid #d1d5db;
+  background:#f3f4f6;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+/* 手机端：抽屉 */
+.is-mobile .sidebar{
+  position:fixed; left:0; right:auto;
+  top: calc(48px + var(--safe-top)); bottom:0;
+  width:min(86vw, 360px); max-width:90vw;
+  transform:translateX(-100%);
+  z-index:50;
+  box-shadow:2px 0 18px rgba(0,0,0,.16);
+}
+.is-mobile .sidebar.open{ transform:translateX(0); }
+.is-mobile .content{ padding-top:10px; }
+
+/* 手机端：表单上下排 */
+@media (max-width: 992px){
+  .form-row{ grid-template-columns:1fr; }
+  .quant-chart{ height:320px; }
+
+  /* ✅ lots：手机卡片化（把表头隐藏，把每行变卡片） */
+  .lots-table .row.head{ display:none; }
+  .lots-table .row{
+    grid-template-columns:1fr;
+    gap:8px;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #eef2f7;
+    border-radius:14px;
+    background:#fff;
+  }
+  .lots-table .row > div{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    white-space:normal;
+  }
+  .lots-table .row > div::before{
+    color:var(--muted);
+    font-size:12px;
+    content: '';
+  }
+  .lots-table .row > div.c-time::before{ content:'开仓时间'; }
+  .lots-table .row > div:nth-child(2)::before{ content:'买入均价'; }
+  .lots-table .row > div:nth-child(3)::before{ content:'剩余股数'; }
+  .lots-table .row > div:nth-child(4)::before{ content:'当前价'; }
+  .lots-table .row > div.c-advice::before{ content:'建议状态'; }
+  .lots-table .row > div.c-act::before{ content:'操作'; }
+
+  .c-advice{
+    padding:12px;
+  }
+  .advice-head{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .sell-inline .sell-qty, .sell-inline .sell-price{
+    width:48%;
+    min-width:120px;
+  }
+}
+
+/* 桌面：侧栏折叠 */
+@media (min-width:993px){
+  .sidebar.collapsed{
+    transform:translateX(-100%);
+    width:0 !important; flex-basis:0 !important;
+    min-width:0 !important;
+    padding:0 !important;
+    border:none !important;
+    pointer-events:none;
+  }
+  .sidebar.collapsed *{ display:none; }
+}

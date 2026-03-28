@@ -1,0 +1,43 @@
+{
+  "upThrPct":         { "label": "上穿阈值 UpCross %",     "hint": "累计上行达到阈值后触发买入（随波动动态放大）", "min": 0,   "max": 6,   "step": 0.1 },
+  "dnThrPct":         { "label": "下穿阈值 DownCross %",    "hint": "累计下行达到阈值后触发卖出",              "min": 0,   "max": 6,   "step": 0.1 },
+  "confirmBars":      { "label": "确认K数 Confirm Bars",     "hint": "穿越后至少等待N根K线确认，可抑制假突破",   "min": 0,   "max": 10,  "step": 1 },
+  "minBiasDeltaPct":  { "label": "单根BIAS最小增量",          "hint": "过滤震荡中的弱增量，越大越“挑剔”",         "min": 0,   "max": 2,   "step": 0.1 },
+  "cumulativeCapPct": { "label": "累计上限 Cumulative Cap",  "hint": "累计阈值上限（%），防止长趋势无限叠加",     "min": 0,   "max": 20,  "step": 0.5 },
+
+  "useVolume":        { "label": "量能过滤 Volume Filter",   "hint": "成交量/均量>阈值才允许信号" },
+  "volrMinUp":        { "label": "量能阈值↑ VolR(min, buy)", "hint": "买入最小量能比（相对20均量）",            "min": 0.5, "max": 3,   "step": 0.05 },
+  "volrMinDn":        { "label": "量能阈值↓ VolR(min, sell)","hint": "卖出最小量能比（相对20均量）",            "min": 0.5, "max": 3,   "step": 0.05 },
+  "useSlope":         { "label": "斜率过滤 Slope Filter",    "hint": "均线方向需配合（向上买/向下卖）" },
+  "maPeriod":         { "label": "基准周期 MA Period",       "hint": "基准线周期（默认320；EMA兜底）",            "min": 60,  "max": 640, "step": 10 },
+
+  "useATR":           { "label": "启用ATR/波动 Stop",         "hint": "用ATR/StdDev自适应止损/动态阈值" },
+  "atrMultiplierStop":{ "label": "硬止损 ATR×",              "hint": "入场后允许的最大回撤（倍数）",              "min": 0.5, "max": 4,   "step": 0.1 },
+  "rideWinnerMode":   { "label": "跟随赢家 Ride Winner",     "hint": "启用移动止盈/回撤保护" },
+  "trailAtrMult":     { "label": "移动止盈 ATR×",             "hint": "峰值回撤超过该ATR倍数则离场",              "min": 1,   "max": 5,   "step": 0.1 },
+  "breakEvenAfterPct":{ "label": "保本后锁盈 %",              "hint": "盈利超阈值后把硬止损抬到成本",              "min": 0,   "max": 5,   "step": 0.1 },
+  "takeProfitPct":    { "label": "固定止盈 %",                "hint": "到达固定利润百分比后平仓（可设0关闭）",      "min": 0,   "max": 15,  "step": 0.5 },
+  "maxHoldBars":      { "label": "最长持有K数",               "hint": "超过即强制离场（0=不限）",                  "min": 0,   "max": 200, "step": 5 },
+
+  "reboundBuy":       { "label": "回踩买 Rebound Buy",        "hint": "越过门闸后贴近均线回踩转强再上车" },
+  "reboundMaxConfirmBars": { "label": "回踩确认K数(最大)",     "hint": "从门闸起算的最大确认根数",                  "min": 0,   "max": 6,   "step": 1 },
+  "reboundNearMaBias":{ "label": "近均线阈值 BIAS %",         "hint": "认为“贴近均线”的偏离度",                    "min": 0.2, "max": 2,   "step": 0.1 },
+  "reboundMinBarPct": { "label": "回踩后转强% (单根)",        "hint": "当根涨幅至少达到该值才买",                    "min": 0,   "max": 3,   "step": 0.1 },
+
+  "allowTrendRejoin": { "label": "趋势再上车 Rejoin",         "hint": "离场后短期内趋势继续，允许再上车" },
+  "trendRejoinLookback":{ "label":"再上车回看K数",            "hint":"离场后N根内允许再上车",                       "min": 4,   "max": 30,  "step": 1 },
+  "trendRejoinBiasMin":{ "label":"再上车最小BIAS %",          "hint":"再上车时价格需高于均线的最小偏离",             "min": 0,   "max": 1,   "step": 0.05 },
+  "trendRejoinSlopeReq":{ "label":"再上车需斜率向上",         "hint":"再上车时均线斜率需为正" },
+
+  "useRSI":           { "label":"使用RSI过滤",                "hint":"买/卖分别设置阈值" },
+  "rsiBuyThreshold":  { "label":"RSI买阈 RSI Buy",            "hint":"RSI>该值才允许买",                            "min": 30,  "max": 70,  "step": 1 },
+  "rsiSellThreshold": { "label":"RSI卖阈 RSI Sell",           "hint":"RSI<该值才允许卖",                            "min": 30,  "max": 70,  "step": 1 },
+
+  "targetPF":         { "label":"目标PF",                      "hint":"期望盈亏比（用于建议引擎）",                  "min": 1,   "max": 3,   "step": 0.1 },
+  "targetWinRate":    { "label":"目标胜率",                    "hint":"期望胜率（用于建议引擎）",                    "min": 0.4, "max": 0.7, "step": 0.01 },
+  "minBuyScoreStock": { "label":"最小买分(个股) MinScore",     "hint":"越高越严格；由趋势/动量/质量/流动性加权",      "min": 0.5, "max": 0.8, "step": 0.01 },
+  "minBuyScoreETF":   { "label":"最小买分(ETF) MinScore",      "hint":"ETF通常更低",                                 "min": 0.3, "max": 0.6, "step": 0.01 },
+
+  "volSpikeThreshold":{ "label":"放量尖刺阈值×",               "hint":"相对20均量的尖刺过滤阈",                       "min": 2,   "max": 6,   "step": 0.1 },
+  "volatilityThreshold":{"label":"震荡阈值(Std/Ma)",           "hint":"超过则认为震荡过大，过滤交易",                 "min": 0.2, "max": 1.2, "step": 0.02 }
+}

@@ -1,0 +1,147 @@
+cd D:\20.develop64\my-dashboard\server
+node index.js
+
+
+
+# 前端
+cd D:\20.develop64\my-dashboard\client
+npm install
+npm run dev               # 本地开发调试
+npm run build    # 生产打包
+http://localhost:5173
+http://localhost:5173/bigscreen
+http://localhost:5173/stockHistory
+
+# 后端
+cd D:\20.develop64\my-dashboard\server
+npm install
+node index.js  或者 npm start
+http://localhost:3006/
+http://localhost:3006/api/stocks/details?sector=军工
+http://localhost:3006/api/stocks/600760/history
+
+
+
+
+
+my-dashboard
+├─ .vscode
+│  └─ extensions.json
+├─ client
+│  ├─ node_modules
+│  ├─ public
+│  │  └─ vite.svg
+│  ├─ src
+│  │  ├─ assets
+│  │  │  ├─ vue.svg
+│  │  ├─ components
+│  │  │  ├─ AddStock.vue
+│  │  │  ├─ addStock.logic.js
+│  │  │  ├─ addStock.css
+│  │  │  ├─ AllocationPanel.vue
+│  │  │  ├─ BacktestPanel.vue
+│  │  │  ├─ BacktestPanel.logic.js
+│  │  │  ├─ BacktestPanel.css
+│  │  │  ├─ BigScreen.vue
+│  │  │  ├─ bigScreen.logic.js
+│  │  │  ├─ bigScreen.css
+│  │  │  ├─ FactorForm.vue
+│  │  │  ├─ GlobalSummaryBar.vue
+│  │  │  ├─ HeatBoard.vue
+│  │  │  ├─ heatBoard.logic.js
+│  │  │  ├─ heatBoard.css
+│  │  │  ├─ HoldingsActionList.vue
+│  │  │  ├─ MyChart.vue
+│  │  │  ├─ MyPosition.vue
+│  │  │  ├─ myPosition.logic.js
+│  │  │  ├─ myPosition.css
+│  │  │  ├─ ParamBacktest.vue
+│  │  │  ├─ paramBacktest.logic.js
+│  │  │  ├─ paramBacktest.css
+│  │  │  ├─ PositionCockpit.vue
+│  │  │  ├─ positionCockpit.logic.js
+│  │  │  ├─ positionCockpit.strategy.js
+│  │  │  ├─ positionCockpit.css
+│  │  │  ├─ SettingsPage.vue
+│  │  │  ├─ SpendHub.vue
+│  │  │  ├─ spendHub.logic.js
+│  │  │  ├─ spendHub.css
+│  │  │  ├─ SpendReport.vue
+│  │  │  ├─ StockDetailDrawer.vue
+│  │  │  ├─ stockHistory.vue
+│  │  │  ├─ stockHistory.logic.js
+│  │  │  ├─ stockHistory.css
+│  │  │  ├─ StrategyPicker.vue
+│  │  │  ├─ StudyAnalytics.vue
+│  │  │  ├─ studyAnalytics.logic.js
+│  │  │  └─ studyAnalytics.css
+│  │  ├─ composables
+│  │  │  └─ notify.js
+│  │  ├─ config
+│  │  │  ├─ factorsDefault.json
+│  │  │  └─ factorsMeta.json
+│  │  ├─ plugins
+│  │  │  └─ echarts.js
+│  │  ├─ router
+│  │  │  └─ index.js
+│  │  ├─ utils
+│  │  │  ├─ ema320.js
+│  │  │  └─ gateCenter.js
+│  │  ├─ App.vue
+│  │  ├─ main.js
+│  │  └─ style.css
+│  ├─ index.html
+│  ├─ vite.config.js
+│  ├─ package.json
+│  └─ package-lock.json
+└─ server
+   ├─ backtest
+   │  ├─ intradaySnap.js
+   │  └─ momentumRotation.js
+   ├─ config
+   │  ├─ emotion_winrate.json
+   │  ├─ factorsDefault.json
+   │  ├─ factorsMeta.json
+   │  ├─ score_config.json
+   │  └─ sectors.json
+   ├─ lib
+   │  ├─ factorMeta.js
+   │  ├─ params.js
+   │  └─ signals.js
+   ├─ logs
+   │  └─ bollinger_strategy.log
+   ├─ routes
+   │  ├─ auth.js
+   │  ├─ backtest.js
+   │  ├─ bollinger.js
+   │  ├─ decision.js
+   │  ├─ etf.js
+   │  ├─ factors.js
+   │  ├─ heat.js
+   │  ├─ indicators.js
+   │  ├─ indicators.lib.js
+   │  ├─ lots.js
+   │  ├─ params.js
+   │  ├─ positionCockpit.js
+   │  ├─ positions.js
+   │  ├─ priceLoader.js
+   │  ├─ quant.js
+   │  ├─ quantBacktest.js
+   │  ├─ quotes.js
+   │  ├─ sectors.js
+   │  ├─ settings.js
+   │  ├─ spend.js
+   │  ├─ stocks.js
+   │  ├─ stocksSet.js
+   │  ├─ strategies.js
+   │  └─ study.js
+   ├─ utils
+   │  └─ stockCode.js
+   ├─ config.js
+   ├─ db.js
+   ├─ index.js
+   ├─ scheduler.js
+   ├─ stockService.js
+   ├─ package.json
+   ├─ package-lock.json
+   └─ .env

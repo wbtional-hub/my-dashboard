@@ -1,0 +1,10 @@
+.mini-toast-wrap{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.mini-toast{pointer-events:auto;min-width:220px;max-width:420px;padding:10px 12px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.12);display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#0f172a;opacity:0;transform:translateY(8px);transition:.18s ease}
+.mini-toast.show{opacity:1;transform:translateY(0)}
+.mini-toast .t-badge{width:8px;height:8px;border-radius:999px;margin-top:5px;flex:0 0 auto}
+.mini-toast .t-text{line-height:1.4}
+.mini-toast.success .t-badge{background:#16a34a}
+.mini-toast.error   .t-badge{background:#ef4444}
+.mini-toast.warning .t-badge{background:#f59e0b}
+.mini-toast.info    .t-badge{background:#3b82f6}
+.mini-toast button{margin-left:auto;background:transparent;border:0;color:#64748b;cursor:pointer;font-size:12px}

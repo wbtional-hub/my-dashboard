@@ -1,0 +1,35 @@
+{
+  "changePercent": {
+    "thresholds": [
+      { "min": 15,   "score": 90 },
+      { "min": 5,    "score": 70 },
+      { "min": -5,   "score": 50 },
+      { "min": -15,  "score": 30 }
+    ],
+    "defaultScore": 10
+  },
+  "mainForce": {
+    "thresholds": [
+      { "minRatio": 1.5, "score": 80 },
+      { "minRatio": 1.2, "score": 70 },
+      { "minRatio": 1.0, "score": 60 }
+    ],
+    "zeroSellScore": 50,
+    "defaultScore": 40
+  },
+  "volumePrice": {
+    "thresholds": [
+      { "volumeRatio": 1.8, "absChange": 0.5, "score": 30 },
+      { "volumeRatio": 1.5, "changeMin": 0,    "score": 80 },
+      { "volumeRatio": 0.7, "changeMin": 0,    "score": 75, "volumeLess": true },
+      { "volumeRatio": 1.5, "changeMax": 0,    "score": 50 },
+      { "volumeRatio": 0.7, "changeMax": 0,    "score": 40, "volumeLess": true }
+    ],
+    "defaultScore": 60
+  },
+  "weights": {
+    "changePercent": 0.4,
+    "mainForce":     0.3,
+    "volumePrice":   0.3
+  }
+}
